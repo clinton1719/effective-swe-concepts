@@ -360,6 +360,54 @@
     "topic": "AWS"
   },
   {
+    "slug": "C:\\Users\\Clinton\\Projects\\effective-swe-concepts\\content\\AWS\\AWS Quiz 13",
+    "title": "AWS Quiz 13",
+    "tags": [
+      "aws",
+      "aws-quiz"
+    ],
+    "difficulty": "medium",
+    "date": "2026-11-27T00:00:00.000Z",
+    "content": "\r\n![AWS QUIZ 13](aws-quiz-13-1.png)\r\n![AWS QUIZ 13](aws-quiz-13-2.png)\r\n![AWS QUIZ 13](aws-quiz-13-3.png)\r\n",
+    "topic": "AWS"
+  },
+  {
+    "slug": "C:\\Users\\Clinton\\Projects\\effective-swe-concepts\\content\\AWS\\AWS Quiz 14",
+    "title": "AWS Quiz 14",
+    "tags": [
+      "aws",
+      "aws-quiz"
+    ],
+    "difficulty": "medium",
+    "date": "2026-11-27T00:00:00.000Z",
+    "content": "\r\n![AWS QUIZ 14](aws-quiz-14-1.png)\r\n![AWS QUIZ 14](aws-quiz-14-2.png)\r\n![AWS QUIZ 14](aws-quiz-14-3.png)\r\n",
+    "topic": "AWS"
+  },
+  {
+    "slug": "C:\\Users\\Clinton\\Projects\\effective-swe-concepts\\content\\AWS\\AWS Quiz 15",
+    "title": "AWS Quiz 15",
+    "tags": [
+      "aws",
+      "aws-quiz"
+    ],
+    "difficulty": "medium",
+    "date": "2026-11-28T00:00:00.000Z",
+    "content": "\r\n![AWS QUIZ 15](aws-quiz-15-1.png)\r\n![AWS QUIZ 15](aws-quiz-15-2.png)\r\n![AWS QUIZ 15](aws-quiz-15-3.png)\r\n",
+    "topic": "AWS"
+  },
+  {
+    "slug": "C:\\Users\\Clinton\\Projects\\effective-swe-concepts\\content\\AWS\\AWS Quiz 16",
+    "title": "AWS Quiz 16",
+    "tags": [
+      "aws",
+      "aws-quiz"
+    ],
+    "difficulty": "medium",
+    "date": "2026-11-29T00:00:00.000Z",
+    "content": "\r\n![AWS QUIZ 16](aws-quiz-16-1.png)\r\n![AWS QUIZ 16](aws-quiz-16-2.png)\r\n![AWS QUIZ 16](aws-quiz-16-3.png)\r\n![AWS QUIZ 16](aws-quiz-16-4.png)\r\n![AWS QUIZ 16](aws-quiz-16-5.png)\r\n![AWS QUIZ 16](aws-quiz-16-6.png)\r\n",
+    "topic": "AWS"
+  },
+  {
     "slug": "C:\\Users\\Clinton\\Projects\\effective-swe-concepts\\content\\AWS\\AWS Quiz 2",
     "title": "AWS Quiz 2",
     "tags": [
@@ -777,6 +825,20 @@
     "topic": "Database"
   },
   {
+    "slug": "C:\\Users\\Clinton\\Projects\\effective-swe-concepts\\content\\Database\\Why is FULL OUTER JOIN used if it returns all records from both tables",
+    "title": "Why Do We Use FULL OUTER JOIN in SQL?",
+    "tags": [
+      "sql",
+      "joins",
+      "database",
+      "queries"
+    ],
+    "difficulty": "easy",
+    "date": "2026-11-27T00:00:00.000Z",
+    "content": "\r\n## Why is FULL OUTER JOIN used if it returns all records from both tables?\r\n\r\nThe important distinction is that `FULL OUTER JOIN` does not simply return all records from both tables independently. It **combines matching records from both tables and also preserves non-matching records from either table**.\r\n\r\nIt is useful when you want a complete view of two datasets, including records that have no corresponding match.\r\n\r\n## Example\r\n\r\nSuppose we have two tables:\r\n\r\n**Employees**\r\n\r\n| employee_id | name |\r\n|---|---|\r\n| 1 | John |\r\n| 2 | Alice |\r\n| 3 | Bob |\r\n\r\n**Salaries**\r\n\r\n| employee_id | salary |\r\n|---|---|\r\n| 1 | 50000 |\r\n| 2 | 60000 |\r\n| 4 | 70000 |\r\n\r\n### 1. INNER JOIN\r\n\r\nReturns only records that match in both tables.\r\n\r\n    SELECT *\r\n    FROM Employees e\r\n    INNER JOIN Salaries s\r\n        ON e.employee_id = s.employee_id;\r\n\r\nResult:\r\n\r\n| employee_id | name | salary |\r\n|---|---|---|\r\n| 1 | John | 50000 |\r\n| 2 | Alice | 60000 |\r\n\r\nBob and employee 4 are excluded because they have no matching record.\r\n\r\n### 2. LEFT JOIN\r\n\r\nReturns all records from the left table (`Employees`) and matching records from the right table.\r\n\r\n    SELECT *\r\n    FROM Employees e\r\n    LEFT JOIN Salaries s\r\n        ON e.employee_id = s.employee_id;\r\n\r\nResult:\r\n\r\n| employee_id | name | salary |\r\n|---|---|---|\r\n| 1 | John | 50000 |\r\n| 2 | Alice | 60000 |\r\n| 3 | Bob | NULL |\r\n\r\nBob is included even though he has no salary record.\r\n\r\n### 3. RIGHT JOIN\r\n\r\nReturns all records from the right table (`Salaries`) and matching records from the left table.\r\n\r\n    SELECT *\r\n    FROM Employees e\r\n    RIGHT JOIN Salaries s\r\n        ON e.employee_id = s.employee_id;\r\n\r\nResult:\r\n\r\n| employee_id | name | salary |\r\n|---|---|---|\r\n| 1 | John | 50000 |\r\n| 2 | Alice | 60000 |\r\n| 4 | NULL | 70000 |\r\n\r\nEmployee 4 is included even though there is no corresponding employee record.\r\n\r\n### 4. FULL OUTER JOIN\r\n\r\nReturns:\r\n- All matching records from both tables.\r\n- Unmatched records from the left table.\r\n- Unmatched records from the right table.\r\n\r\n    SELECT *\r\n    FROM Employees e\r\n    FULL OUTER JOIN Salaries s\r\n        ON e.employee_id = s.employee_id;\r\n\r\nResult:\r\n\r\n| employee_id | name | salary |\r\n|---|---|---|\r\n| 1 | John | 50000 |\r\n| 2 | Alice | 60000 |\r\n| 3 | Bob | NULL |\r\n| 4 | NULL | 70000 |\r\n\r\nNotice that it combines the results of the LEFT JOIN and RIGHT JOIN without duplicating the matching rows.\r\n\r\n## So, When Do We Actually Use FULL OUTER JOIN?\r\n\r\nConsider a financial application where you have:\r\n\r\n- An employee table containing all employees.\r\n- A payroll table containing employees who received salary payments.\r\n\r\nYou want to identify:\r\n\r\n1. Employees who received salary payments.\r\n2. Employees who did not receive salary payments.\r\n3. Payroll records that do not have a corresponding employee.\r\n\r\nA FULL OUTER JOIN gives you all three categories in one result.\r\n\r\nYou can then identify unmatched records using NULL checks:\r\n\r\n    SELECT\r\n        e.employee_id,\r\n        e.name,\r\n        s.salary,\r\n        CASE\r\n            WHEN e.employee_id IS NULL THEN 'No Employee Record'\r\n            WHEN s.employee_id IS NULL THEN 'No Salary Record'\r\n            ELSE 'Matched'\r\n        END AS status\r\n    FROM Employees e\r\n    FULL OUTER JOIN Salaries s\r\n        ON e.employee_id = s.employee_id;\r\n\r\n## Important Interview Point\r\n\r\nIf you only want all records from one particular table, use LEFT JOIN or RIGHT JOIN.\r\n\r\nIf you want all records from both tables, including unmatched records on either side, use FULL OUTER JOIN.\r\n\r\n**FULL OUTER JOIN = LEFT JOIN + RIGHT JOIN, with matching rows appearing only once.**\r\n\r\n## Follow-up Questions\r\n\r\n**Q1.** What is the difference between FULL OUTER JOIN and UNION?\r\n\r\n**Q2.** How can you find records present in one table but missing from another using JOIN?\r\n\r\n**Q3.** What happens when multiple rows in both tables have the same join key?",
+    "topic": "Database"
+  },
+  {
     "slug": "C:\\Users\\Clinton\\Projects\\effective-swe-concepts\\content\\HLD\\30-system-design-concepts",
     "title": "30-system-design-concepts",
     "tags": [],
@@ -855,6 +917,18 @@
     "difficulty": "medium",
     "date": "2026-11-10T00:00:00.000Z",
     "content": "\r\n## 1. What Is SOAP?\r\n\r\nSOAP stands for **Simple Object Access Protocol**. It is a protocol used for exchanging structured information between applications over a network.\r\n\r\nSOAP messages are XML-based and follow a predefined structure.\r\n\r\nSOAP is commonly used in enterprise systems, banking, insurance, and applications requiring strict contracts and standardized messaging.\r\n\r\n## 2. What Is REST?\r\n\r\nREST stands for **Representational State Transfer**. It is an architectural style used to design network-based APIs.\r\n\r\nREST APIs typically use HTTP methods such as:\r\n\r\n- `GET` – Retrieve data.\r\n- `POST` – Create data.\r\n- `PUT` – Update or replace data.\r\n- `PATCH` – Partially update data.\r\n- `DELETE` – Delete data.\r\n\r\nREST commonly uses JSON for data exchange, although it also supports XML and other formats.\r\n\r\n## 3. Difference Between SOAP and REST\r\n\r\n| Feature           | SOAP                                                     | REST                                    |\r\n| ----------------- | -------------------------------------------------------- | --------------------------------------- |\r\n| Type              | Communication protocol                                   | Architectural style                     |\r\n| Data format       | XML only                                                 | JSON, XML, text, etc.                   |\r\n| Transport         | HTTP, SMTP, and others                                   | Typically HTTP                          |\r\n| Message structure | Strict XML envelope                                      | No fixed message envelope               |\r\n| Contract          | Usually defined using WSDL                               | Often documented using OpenAPI          |\r\n| Performance       | Generally more verbose due to XML and envelope structure | Often lightweight, especially with JSON |\r\n| Security          | Supports WS-Security standards                           | Commonly uses HTTPS, OAuth2, JWT, etc.  |\r\n| State management  | Can support stateful and stateless interactions          | Designed around stateless interactions  |\r\n| Error handling    | SOAP Fault                                               | HTTP status codes and response bodies   |\r\n| Caching           | Not inherently supported by SOAP                         | HTTP caching can be used                |\r\n| Operations        | Service operations                                       | Resources and HTTP methods              |\r\n\r\n## 4. Example: Employee Service\r\n\r\nSuppose we want to retrieve employee details with ID `101`.\r\n\r\n### REST Example\r\n\r\nRequest:\r\n\r\n    GET /api/employees/101\r\n\r\nResponse:\r\n\r\n    {\r\n        \"id\": 101,\r\n        \"name\": \"John\",\r\n        \"department\": \"IT\"\r\n    }\r\n\r\nHere:\r\n\r\n- The URL identifies the employee resource.\r\n- `GET` specifies the operation.\r\n- JSON represents the response.\r\n\r\n### SOAP Example\r\n\r\nA SOAP request uses an XML envelope:\r\n\r\n    <soap:Envelope\r\n        xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\r\n        xmlns:emp=\"http://example.com/employee\">\r\n\r\n        <soap:Header/>\r\n\r\n        <soap:Body>\r\n            <emp:GetEmployeeRequest>\r\n                <emp:employeeId>101</emp:employeeId>\r\n            </emp:GetEmployeeRequest>\r\n        </soap:Body>\r\n\r\n    </soap:Envelope>\r\n\r\nThe response also follows a SOAP XML envelope structure.\r\n\r\nUnlike REST, SOAP uses a standardized message format with an envelope, optional header, and body.\r\n\r\n## 5. What Is WSDL in SOAP?\r\n\r\nWSDL stands for **Web Services Description Language**.\r\n\r\nIt is an XML document that describes a SOAP web service, including:\r\n\r\n- Available operations.\r\n- Input and output message formats.\r\n- Data types.\r\n- Service endpoints.\r\n- Communication bindings.\r\n\r\nFor example, a WSDL file might describe an `EmployeeService` with operations such as `getEmployee()` and `createEmployee()`.\r\n\r\nClients can use the WSDL contract to generate Java classes and service clients.\r\n\r\nREST does not require WSDL, although OpenAPI can provide a similar API documentation and contract-definition role.\r\n\r\n## 6. Security Differences\r\n\r\n### SOAP Security\r\n\r\nSOAP supports WS-Security, which provides standards for:\r\n\r\n- Message-level security.\r\n- Digital signatures.\r\n- Message encryption.\r\n- Security tokens.\r\n\r\nThis is useful when messages need security beyond transport-level HTTPS.\r\n\r\n### REST Security\r\n\r\nREST APIs commonly use:\r\n\r\n- HTTPS for encrypted communication.\r\n- OAuth 2.0 for delegated authorization.\r\n- JWT for access-token-based authentication.\r\n- API keys for certain service-to-service scenarios.\r\n\r\n**Important:** SOAP is not automatically more secure than REST. Security depends on the implementation and configuration.\r\n\r\n## 7. When Should We Use SOAP vs REST?\r\n\r\n| Use SOAP When                                 | Use REST When                            |\r\n| --------------------------------------------- | ---------------------------------------- |\r\n| Integrating with legacy enterprise systems    | Building modern web and mobile APIs      |\r\n| A strict service contract is required         | Lightweight communication is preferred   |\r\n| WS-Security requirements exist                | OAuth2/JWT-based security is sufficient  |\r\n| Existing systems already expose SOAP services | Developing microservices and public APIs |\r\n\r\nFor example, a banking application might use SOAP to communicate with an older core banking system while exposing REST APIs to its React frontend.\r\n\r\nBoth can coexist within the same application architecture.\r\n\r\n## 8. How to Answer in an Interview\r\n\r\n\"SOAP and REST are two approaches for communication between applications.\r\n\r\nSOAP is a protocol that uses XML-based messages with a predefined structure called an envelope. It supports standards such as WSDL and WS-Security.\r\n\r\nREST is an architectural style that uses HTTP methods such as GET, POST, PUT, and DELETE to operate on resources. REST commonly uses JSON, making it lightweight and convenient for web and mobile applications.\r\n\r\nIn modern Spring Boot applications, I would generally prefer REST for building APIs because it is simpler and integrates naturally with HTTP. However, SOAP is still relevant when integrating with legacy enterprise systems or services that require SOAP-specific standards.\"\r\n\r\n## 9. Important Interview Traps\r\n\r\n1. **REST is not a protocol:** It is an architectural style.\r\n2. **SOAP is not limited to HTTP:** It can use other transport protocols.\r\n3. **REST is not limited to JSON:** It can exchange XML and other representations.\r\n4. **SOAP is not inherently more secure:** Both can be secured appropriately.\r\n5. **REST is not automatically faster:** Performance depends on payload size, serialization, transport, and implementation.\r\n6. **SOAP and REST can coexist:** An application can expose REST APIs while consuming SOAP services.\r\n\r\n## Follow-up Questions\r\n\r\n**Q1.** How do you consume a SOAP web service from a Spring Boot application?\r\n\r\n**Q2.** What is WSDL, and how does a Java application generate SOAP client classes from it?\r\n\r\n**Q3.** What is the difference between REST API and RESTful API?\r\n",
+    "topic": "HLD"
+  },
+  {
+    "slug": "C:\\Users\\Clinton\\Projects\\effective-swe-concepts\\content\\HLD\\Failover",
+    "title": "Failover",
+    "tags": [
+      "failover",
+      "disaster-recovery"
+    ],
+    "difficulty": "medium",
+    "date": "2026-11-28T00:00:00.000Z",
+    "content": "\r\n![Failover](failover.png)\r\n",
     "topic": "HLD"
   },
   {
@@ -2488,6 +2562,18 @@
     "difficulty": "easy",
     "date": "2025-03-07T00:00:00.000Z",
     "content": "\r\n![Classes and Objects](classesAndObjects.png)",
+    "topic": "LLD"
+  },
+  {
+    "slug": "C:\\Users\\Clinton\\Projects\\effective-swe-concepts\\content\\LLD\\Composition",
+    "title": "Composition",
+    "tags": [
+      "oops",
+      "composition"
+    ],
+    "difficulty": "easy",
+    "date": "2026-11-28T00:00:00.000Z",
+    "content": "\r\nmental models to remember:\r\n\r\nDependency\r\n\"I USE you.\"\r\n\r\nAssociation\r\n\"I KNOW you.\"\r\n\r\nAggregation\r\n\"I HAVE you, but you are independent.\"\r\n\r\nComposition\r\n\"I OWN you.\"\r\n\r\nInheritance\r\n\"I AM a type of you.\"\r\n\r\nRealization\r\n\"I IMPLEMENT your contract.\"\r\n\r\n![Composition](composition.png)\r\n",
     "topic": "LLD"
   },
   {
