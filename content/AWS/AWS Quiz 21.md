@@ -2,7 +2,7 @@
 title: AWS Quiz 21
 tags: [aws, aws-quiz]
 difficulty: medium
-date: 2026-12-04
+date: 2026-12-22
 ---
 
 ![AWS QUIZ 21](aws-quiz-21-1.png)
